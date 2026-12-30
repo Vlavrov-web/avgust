@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Натяжные потолки в Магнитогорске — мастер-студия «Август» (макет сайта)</title>
+<meta name="description" content="Световые линии, теневые и парящие натяжные потолки в Магнитогорске с 2005 года. Бесплатный замер, смета без допов, монтаж за один день.">
+<meta name="theme-color" content="#15110E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F2EC; --paper:#FFFFFF; --ink:#1A1512; --muted:#6E645B; --line:#E6DED3;
+  --dark:#15110E; --dark2:#211B16; --dline:#3A312A; --dmuted:#B5A898;
+  --o1:#F7941D; --o2:#E8412C; --grad:linear-gradient(120deg,#F7A21D 0%,#F06A22 45%,#E2362B 100%);
+  --glow:#FFE3B8; --r:22px;
+  --fh:"Unbounded",Manrope,system-ui,sans-serif; --fb:Manrope,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--fh);font-weight:600;letter-spacing:-.01em;line-height:1.12;margin:0}
+h2{font-size:clamp(28px,3.4vw,44px)}
+h3{font-size:20px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--o2)}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--grad);border-radius:2px}
+.lead{font-size:18px;color:var(--muted);max-width:640px}
+section{padding:96px 0;scroll-margin-top:72px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.sec-head .lead{margin:14px 0 0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;border:0;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.98)}
+.btn-main{background:var(--grad);color:#fff;box-shadow:0 10px 30px -10px rgba(232,65,44,.65)}
+.btn-main:hover{box-shadow:0 14px 34px -10px rgba(232,65,44,.85)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{border-color:#fff}
+.btn-line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn svg{flex:none}
+
+/* demo bar */
+.demo{background:#000;color:#E9DED1;font-size:13.5px;text-align:center;padding:9px 16px}
+.demo a{color:#FFB46B}
+
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:rgba(21,17,14,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid rgba(255,255,255,.07);color:#fff}
+.h-row{display:flex;align-items:center;gap:28px;height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.logo .mark{width:44px;height:44px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-family:var(--fh);font-weight:700;font-size:20px;color:#fff;box-shadow:0 6px 18px -6px rgba(240,106,34,.7)}
+.logo b{display:block;font-family:var(--fh);font-weight:700;font-size:19px;letter-spacing:.04em;line-height:1}
+.logo span{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dmuted);margin-top:4px}
+nav.main{display:flex;gap:4px;margin-left:8px}
+nav.main a{font-size:15px;font-weight:600;text-decoration:none;padding:9px 11px;white-space:nowrap;border-radius:999px;color:#E8DFD4}
+nav.main a:hover{background:rgba(255,255,255,.08);color:#fff}
+.h-right{margin-left:auto;display:flex;align-items:center;gap:18px}
+.h-phone{text-align:right;line-height:1.2}
+.h-phone a{font-weight:800;font-size:17px;text-decoration:none;white-space:nowrap}
+.h-phone span{display:block;font-size:12px;color:var(--dmuted)}
+.h-right .btn{min-height:46px;padding:0 20px;font-size:15px;white-space:nowrap}
+@media (max-width:1260px){.h-phone span{display:none}nav.main{margin-left:0}.h-row{gap:18px}}
+.burger{display:none;width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:transparent;cursor:pointer;place-items:center}
+.m-nav{display:none}
+
+/* hero */
+.hero{position:relative;background:var(--dark);color:#fff;overflow:hidden;padding:0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;min-height:calc(100vh - 116px);max-height:860px;padding-top:56px;padding-bottom:64px}
+.hero h1{font-size:clamp(34px,4.6vw,62px);font-weight:600}
+.hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:#CFC3B5;margin:22px 0 32px;font-size:19px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--dline)}
+.hero-facts div{padding:18px 18px 0 0}
+.hero-facts b{display:block;font-family:var(--fh);font-size:26px;font-weight:600}
+.hero-facts span{font-size:14px;color:var(--dmuted)}
+.hero-photo{position:relative;height:100%;min-height:520px}
+.hero-photo .ph{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:#2A231D}
+.hero-photo .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero-photo .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,17,14,0) 55%,rgba(21,17,14,.65))}
+.hero-photo .tag{position:absolute;left:-28px;bottom:36px;z-index:2;background:rgba(255,255,255,.96);color:var(--ink);border-radius:18px;padding:14px 18px;box-shadow:0 20px 50px -18px rgba(0,0,0,.6);display:flex;gap:14px;align-items:center;max-width:360px}
+.hero-photo .tag .stars{color:#F5A623;font-size:15px;letter-spacing:1px}
+.hero-photo .tag b{font-family:var(--fh);font-size:24px}
+.hero-photo .tag small{display:block;font-size:12.5px;color:var(--muted);line-height:1.3}
+.hero-photo .tag2{position:absolute;right:18px;top:18px;z-index:2;background:rgba(21,17,14,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+/* glowing light line, like their work */
+.glowline{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--glow) 20%,#fff 50%,var(--glow) 80%,transparent);box-shadow:0 0 18px 3px rgba(255,214,160,.55),0 0 60px 8px rgba(255,180,100,.25);opacity:.9}
+.glowline.v{left:auto;right:42%;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,transparent,var(--glow) 25%,#fff 55%,transparent)}
+
+/* types */
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.type{position:relative;border-radius:var(--r);overflow:hidden;min-height:300px;background:#2A231D;color:#fff;cursor:pointer;border:0;padding:0;text-align:left}
+.type img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.type:hover img{transform:scale(1.05)}
+.type::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(10,7,5,.82))}
+.type .tx{position:absolute;left:20px;right:20px;bottom:18px;z-index:2}
+.type .tx b{display:block;font-family:var(--fh);font-weight:600;font-size:19px;line-height:1.2}
+.type .tx span{display:block;font-size:14px;color:#E6DACB;margin-top:6px}
+.type .pr{position:absolute;top:14px;left:14px;z-index:2;background:rgba(255,255,255,.95);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.type.big{grid-column:span 2}
+.type.plain{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.type.plain::after{display:none}
+.type.plain ul{margin:14px 0 0;padding:0;list-style:none;font-size:15px;color:var(--muted)}
+.type.plain li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.type.plain li:last-child{border:0}
+
+/* calculator */
+.calc-sec{background:var(--dark);color:#fff}
+.calc-sec .lead{color:#CFC3B5}
+.calc{display:grid;grid-template-columns:1.25fr .75fr;gap:22px}
+.panel{background:var(--dark2);border:1px solid var(--dline);border-radius:28px;padding:30px}
+.field{margin-bottom:26px}
+.field>label,.field>.lbl{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:15px;margin-bottom:12px;color:#F2E9DE}
+.field .val{font-family:var(--fh);font-size:22px;color:#fff}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--o1),var(--o2)) 0/var(--p,30%) 100% no-repeat,#3A312A;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid var(--o2);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:6px solid var(--o2);cursor:pointer}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{border:1.5px solid var(--dline);background:transparent;border-radius:16px;padding:12px 14px;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.opt b{display:block;font-size:15px}
+.opt span{display:block;font-size:12.5px;color:var(--dmuted);margin-top:2px}
+.opt.on{border-color:var(--o1);background:rgba(247,148,29,.12)}
+.opt:hover{border-color:#6A5A4C}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cnt{border:1.5px solid var(--dline);border-radius:16px;padding:12px 14px}
+.cnt small{display:block;font-size:13px;color:var(--dmuted);margin-bottom:8px;line-height:1.25}
+.cnt .ctl{display:flex;align-items:center;justify-content:space-between}
+.cnt button{width:34px;height:34px;border-radius:50%;border:1px solid var(--dline);background:transparent;cursor:pointer;font-size:18px;line-height:1}
+.cnt button:hover{border-color:var(--o1)}
+.cnt output{font-family:var(--fh);font-size:20px}
+.result{position:sticky;top:100px;align-self:start;background:var(--paper);color:var(--ink);border-radius:28px;padding:30px;overflow:hidden}
+.result::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--grad)}
+.result .sum{font-family:var(--fh);font-size:clamp(34px,4vw,46px);font-weight:600;line-height:1.05;margin:8px 0 4px}
+.result .range{color:var(--muted);font-size:14px}
+.result ul{list-style:none;padding:0;margin:20px 0;font-size:14.5px}
+.result li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.result li span:last-child{font-weight:700;white-space:nowrap}
+.result .btn{width:100%}
+.result .note{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+/* before/after */
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ba{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;background:#2A231D;user-select:none;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .after-wrap{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 16px rgba(255,220,170,.9);pointer-events:none}
+.ba .handle i{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.ba .handle i::before{content:"‹ ›";font-weight:800;font-size:18px;color:var(--o2);letter-spacing:2px}
+.ba .lbl{position:absolute;top:14px;z-index:3;background:rgba(21,17,14,.75);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;pointer-events:none}
+.ba .lbl.l{left:14px}.ba .lbl.r{right:14px;background:var(--grad)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:4}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-radius:var(--r);overflow:hidden}
+.pair figure{position:relative;margin:0;aspect-ratio:4/5;background:#2A231D;overflow:hidden;cursor:zoom-in}
+.pair img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pair figure:hover img{transform:scale(1.04)}
+.pair .lbl{position:absolute;top:12px;left:12px;z-index:2;background:rgba(21,17,14,.78);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.pair .lbl.r{background:var(--grad)}
+.ba-cap{margin-top:14px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.ba-cap b{font-size:17px}
+.ba-cap span{color:var(--muted);font-size:14.5px}
+
+/* gallery */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14.5px;cursor:pointer}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.gallery{columns:4 260px;column-gap:14px}
+.gi{break-inside:avoid;margin:0 0 14px;position:relative;border-radius:18px;overflow:hidden;background:#2A231D;cursor:zoom-in;border:0;padding:0;width:100%;display:block}
+.gi img{width:100%;height:auto;transition:transform .5s}
+.gi:hover img{transform:scale(1.04)}
+.gi span{position:absolute;left:10px;bottom:10px;background:rgba(21,17,14,.78);color:#fff;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px}
+.gi.hide{display:none}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.why div{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.why .ic{width:48px;height:48px;border-radius:14px;background:#FFF1E4;display:grid;place-items:center;margin-bottom:18px}
+.why b{display:block;font-size:18px;margin-bottom:8px}
+.why p{margin:0;color:var(--muted);font-size:15.5px}
+.why .q{display:block;margin-top:12px;font-size:13.5px;color:#9A6B43;font-style:italic}
+
+/* steps */
+.steps-sec{background:var(--dark);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+.steps div{position:relative;border-top:2px solid var(--dline);padding:22px 14px 0 0;counter-increment:s}
+.steps div::before{content:"0" counter(s);display:block;font-family:var(--fh);font-size:15px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
+.steps div::after{content:"";position:absolute;top:-2px;left:0;width:40px;height:2px;background:var(--grad)}
+.steps b{display:block;font-size:17px;margin-bottom:6px}
+.steps p{margin:0;color:var(--dmuted);font-size:14.5px}
+
+/* reviews */
+.rev-top{display:grid;grid-template-columns:320px 1fr;gap:22px}
+.rating{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.rating .big{font-family:var(--fh);font-size:64px;line-height:1}
+.rating .stars{color:#F5A623;font-size:22px;letter-spacing:2px;margin:6px 0}
+.rating p{margin:6px 0 18px;color:var(--muted);font-size:14.5px}
+.revs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.rev{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.rev .who{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.rev .av{width:42px;height:42px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;display:grid;place-items:center}
+.rev .who b{display:block;font-size:15.5px}
+.rev .who span{font-size:13px;color:var(--muted)}
+.rev p{margin:0;font-size:15.5px}
+.rev .s{color:#F5A623;letter-spacing:1px;font-size:14px}
+.acts{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;grid-template-columns:1fr 2fr;gap:22px;align-items:center}
+.acts p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.acts .row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.acts button{border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:0;background:#fff;cursor:zoom-in;aspect-ratio:4/3}
+.acts img{width:100%;height:100%;object-fit:cover}
+
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:0 22px}
+summary{cursor:pointer;list-style:none;padding:20px 30px 20px 0;font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:16px;font-size:24px;color:var(--o2);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 20px;color:var(--muted);font-size:15.5px}
+
+/* cta band */
+.band{background:var(--grad);color:#fff;border-radius:32px;padding:44px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+.band h2{font-size:clamp(26px,3vw,38px)}
+.band p{margin:12px 0 0;font-size:17px;opacity:.95}
+.band form{display:grid;gap:10px}
+.band input{height:54px;border-radius:999px;border:0;padding:0 22px;font-size:16px;background:rgba(255,255,255,.96);color:var(--ink)}
+.band .btn{background:var(--dark);color:#fff}
+.band small{font-size:12px;opacity:.85}
+
+/* contacts */
+.contacts{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px}
+.c-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:30px}
+.c-card dl{margin:0;display:grid;gap:16px}
+.c-card dt{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.c-card dd{margin:4px 0 0;font-size:17px;font-weight:600}
+.c-card dd a{text-decoration:none}
+.c-card .msg{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.c-card .msg a{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;text-decoration:none;font-weight:700;font-size:14.5px}
+.c-card .msg a:hover{border-color:var(--ink)}
+.map{border-radius:var(--r);overflow:hidden;min-height:380px;background:#E8E1D7;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+
+footer{background:var(--dark);color:var(--dmuted);padding:44px 0 110px;font-size:14px}
+footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer a{color:#E8DFD4}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(10,7,5,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.m-box{background:var(--paper);border-radius:28px;max-width:480px;width:100%;padding:32px;position:relative;max-height:92vh;overflow:auto}
+.m-box h3{font-size:24px;margin-bottom:8px}
+.m-box p.sub{margin:0 0 20px;color:var(--muted);font-size:15px}
+.m-close{position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:20px}
+.form{display:grid;gap:12px}
+.form input,.form select,.form textarea{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;background:#FBF9F6;font-size:16px}
+.form textarea{min-height:84px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--o1)}
+.form .hint{font-size:12.5px;color:var(--muted)}
+.ok{text-align:center;padding:10px 0}
+.ok .ic{width:64px;height:64px;border-radius:50%;background:var(--grad);display:grid;place-items:center;margin:0 auto 16px}
+.lightbox{position:fixed;inset:0;z-index:110;background:rgba(8,6,4,.92);display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:88vh;border-radius:12px}
+.lightbox button{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+
+/* mobile bar */
+.mbar{display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--dark);color:#fff;padding:14px 20px;border-radius:14px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:120;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+img.broken{opacity:0}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  nav.main{display:none}
+  .burger{display:grid}
+  .types{grid-template-columns:repeat(2,1fr)}
+  .calc{grid-template-columns:1fr}
+  .result{position:static}
+  .steps{grid-template-columns:repeat(2,1fr);row-gap:28px}
+  .why{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  body{font-size:16px}
+  section{padding:64px 0}
+  .wrap{padding:0 18px}
+  .h-row{height:66px;gap:12px}
+  .h-phone,.h-right .btn{display:none}
+  .logo .mark{width:40px;height:40px}
+  .logo b{font-size:17px}
+  .hero-grid{grid-template-columns:1fr;min-height:0;max-height:none;padding-top:20px;padding-bottom:44px;gap:24px}
+  .hero-photo{min-height:0;height:auto;order:-1}
+  .hero-photo .ph{position:relative;aspect-ratio:4/3.2}
+  .hero-photo .tag{left:12px;bottom:12px;padding:10px 14px}
+  .hero-photo .tag b{font-size:20px}
+  .hero-photo .tag small{display:none}
+  .hero-photo .tag2{font-size:12px;top:12px;right:12px}
+  .hero .lead{font-size:16.5px;margin:16px 0 24px}
+  .hero-cta .btn{width:100%}
+  .hero-facts{margin-top:30px}
+  .hero-facts b{font-size:20px}
+  .hero-facts span{font-size:12.5px}
+  .glowline.v{display:none}
+  .types{grid-template-columns:1fr 1fr;gap:10px}
+  .type{min-height:200px}
+  .type.big{grid-column:span 2;min-height:240px}
+  .type .tx{left:14px;right:14px;bottom:12px}
+  .type .tx b{font-size:15px}
+  .type .tx span{font-size:12.5px}
+  .type.plain{grid-column:span 2;padding:20px}
+  .panel,.result{padding:22px;border-radius:22px}
+  .opts{grid-template-columns:1fr 1fr}
+  .counters{grid-template-columns:1fr}
+  .cnt{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .cnt small{margin:0}
+  .cnt .ctl{gap:14px}
+  .ba-grid{grid-template-columns:1fr}
+  .gallery{columns:2 140px;column-gap:10px}
+  .gi{margin-bottom:10px}
+  .why{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .rev-top{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+  .acts{grid-template-columns:1fr}
+  .faq{grid-template-columns:1fr}
+  .band{grid-template-columns:1fr;padding:28px;border-radius:24px}
+  .contacts{grid-template-columns:1fr}
+  .mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;background:rgba(21,17,14,.94);backdrop-filter:blur(10px);border-radius:20px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .mbar a,.mbar button{min-height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer}
+  .mbar a{background:rgba(255,255,255,.1);color:#fff}
+  .mbar button{background:var(--grad);color:#fff}
+  .m-nav{position:fixed;inset:66px 0 0;background:var(--dark);z-index:49;padding:18px;display:none;flex-direction:column;gap:4px}
+  .m-nav.open{display:flex}
+  .m-nav a{color:#fff;text-decoration:none;font-size:20px;font-weight:700;padding:14px 6px;border-bottom:1px solid var(--dline)}
+  .m-nav .btn{margin-top:16px}
+}
+</style>
+</head>
+<body>
+<div class="demo">Концепт нового сайта «Август» — всё можно нажимать. Фото работ взяты из вашей группы ВКонтакте. Автор макета: Владислав Лавров, <a href="https://t.me/northern95" target="_blank" rel="noopener">Telegram</a></div>
+
+<header class="site">
+  <div class="wrap h-row">
+    <a href="#top" class="logo" aria-label="Август — на главную"><span class="mark">А</span><span><b>АВГУСТ</b><span>мастер-студия потолков</span></span></a>
+    <nav class="main">
+      <a href="#types">Потолки</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#works">Наши работы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="h-right">
+      <div class="h-phone"><a href="tel:+79512400444">+7 951 240-04-44</a><span>ежедневно 9:00–20:00</span></div>
+      <button class="btn btn-main" data-open="zamer">Вызвать замерщика</button>
+      <button class="burger" aria-label="Меню" id="burger"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="m-nav" id="mnav">
+  <a href="#types">Потолки</a><a href="#calc">Калькулятор</a><a href="#works">Наши работы</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+  <a href="tel:+79512400444">+7 951 240-04-44</a>
+  <button class="btn btn-main" data-open="zamer">Вызвать замерщика бесплатно</button>
+</div>
+
+<main id="top">
+<section class="hero">
+  <div class="glowline"></div>
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Магнитогорск · с 2005 года</span>
+      <h1 style="margin-top:18px">Натяжные потолки <span class="g">со светом</span>, продуманным до мелочей</h1>
+      <p class="lead">Световые линии, теневые, парящие и бесщелевые потолки. Продумаем свет на замере, назовём цену сразу — и смонтируем без пыли и сюрпризов в смете.</p>
+      <div class="hero-cta">
+        <button class="btn btn-main" data-open="zamer">Вызвать замерщика бесплатно <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <a href="#calc" class="btn btn-ghost">Рассчитать стоимость</a>
+      </div>
+      <div class="hero-facts">
+        <div><b>20+ лет</b><span>ставим потолки в городе</span></div>
+        <div><b>за 1 день</b><span>монтаж в квартире</span></div>
+        <div><b>0 ₽</b><span>замер и смета</span></div>
+      </div>
+    </div>
+    <div class="hero-photo reveal">
+      <div class="ph"><img data-img="corridor" alt="Коридор со световыми линиями по периметру — работа студии «Август»"></div>
+      <div class="tag2">Световые линии по периметру</div>
+      <div class="tag"><div><span class="stars">★★★★<span style="opacity:.35">★</span></span><b>4,4</b></div><small>Рейтинг на Яндекс Картах<br>«Цена соответствовала смете, без допов»</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="types">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Что мы делаем</span><h2 style="margin-top:14px">Потолок под ваш интерьер</h2><p class="lead">От простого белого полотна до световых линий и витражей. Нажмите на вид — покажем похожие работы.</p></div>
+      <a href="#calc" class="btn btn-line">Посчитать свой потолок</a>
+    </div>
+    <div class="types reveal">
+      <button class="type big" data-filter="light"><img data-img="kitchen2" alt="Кухня со световыми линиями"><span class="pr">хит</span><span class="tx"><b>Световые линии</b><span>Свет встроен прямо в потолок — без люстр и лишних светильников</span></span></button>
+      <button class="type" data-filter="shadow"><img data-img="line" alt="Теневой потолок"><span class="tx"><b>Теневые и бесщелевые</b><span>Ровный зазор у стены, никаких вставок</span></span></button>
+      <button class="type" data-filter="float"><img data-img="float" alt="Парящий потолок"><span class="tx"><b>Парящие</b><span>Подсветка по контуру — потолок «висит» в воздухе</span></span></button>
+      <button class="type" data-filter="attic"><img data-img="beamsAfter" alt="Потолок с балками в мансарде"><span class="tx"><b>Мансарды и балки</b><span>Скаты, изломы, декоративные балки</span></span></button>
+      <button class="type" data-filter="print"><img data-img="stars" alt="Фотопечать звёздное небо"><span class="tx"><b>Фотопечать</b><span>Любое изображение, УФ-печать шириной до 5 м</span></span></button>
+      <button class="type" data-filter="glass"><img data-img="glass1" alt="Витраж в натяжном потолке"><span class="tx"><b>Витражи в потолке</b><span>Собственное изготовление витражей</span></span></button>
+      <div class="type plain"><div><b style="font-family:var(--fh);font-size:19px">А ещё</b><ul><li>Тканевые потолки Clipso</li><li>Двух- и многоуровневые</li><li>Трековые системы и светильники</li><li>Матовые, сатин, глянец, цветные</li></ul></div><button class="btn btn-line" style="margin-top:18px;min-height:46px" data-open="zamer">Задать вопрос</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="calc-sec" id="calc">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Калькулятор</span><h2 style="margin-top:14px">Сколько будет стоить ваш потолок</h2><p class="lead">Подвигайте ползунки — цена пересчитается сразу. Точную смету замерщик сделает бесплатно и закрепит в договоре.</p></div>
+    </div>
+    <div class="calc">
+      <div class="panel reveal">
+        <div class="field"><label for="area">Площадь помещения <span class="val"><span id="areaOut">18</span> м²</span></label><input type="range" id="area" min="3" max="120" value="18"></div>
+        <div class="field"><div class="lbl">Полотно</div>
+          <div class="opts" id="canvas">
+            <button class="opt on" data-v="matte"><b>Матовое / сатин</b><span>белое, классика</span></button>
+            <button class="opt" data-v="gloss"><b>Глянец / цвет</b><span>визуально выше</span></button>
+            <button class="opt" data-v="clipso"><b>Тканевое Clipso</b><span>экологичное</span></button>
+            <button class="opt" data-v="print"><b>Фотопечать</b><span>любой рисунок</span></button>
+            <button class="opt" data-v="dark"><b>Тёмное</b><span>графит, чёрный</span></button>
+            <button class="opt" data-v="trans"><b>Полупрозрачное</b><span>под подсветку</span></button>
+          </div>
+        </div>
+        <div class="field"><div class="lbl">Как примыкает к стене</div>
+          <div class="opts" id="profile">
+            <button class="opt on" data-v="std"><b>Классика</b><span>с маскир. вставкой</span></button>
+            <button class="opt" data-v="noslit"><b>Бесщелевой</b><span>без вставки</span></button>
+            <button class="opt" data-v="shadow"><b>Теневой</b><span>зазор 8–10 мм</span></button>
+            <button class="opt" data-v="float"><b>Парящий</b><span>с подсветкой</span></button>
+          </div>
+        </div>
+        <div class="field"><label for="lines">Световые линии <span class="val"><span id="linesOut">0</span> м</span></label><input type="range" id="lines" min="0" max="40" value="0"></div>
+        <div class="field" style="margin-bottom:0"><div class="lbl">Свет и закладные</div>
+          <div class="counters">
+            <div class="cnt"><small>Точечные светильники</small><div class="ctl"><button data-c="spots" data-d="-1" aria-label="Меньше">−</button><output id="spots">4</output><button data-c="spots" data-d="1" aria-label="Больше">+</button></div></div>
+            <div class="cnt"><small>Люстры</small><div class="ctl"><button data-c="lustre" data-d="-1" aria-label="Меньше">−</button><output id="lustre">1</output><button data-c="lustre" data-d="1" aria-label="Больше">+</button></div></div>
+            <div class="cnt"><small>Трубы, обходы</small><div class="ctl"><button data-c="pipes" data-d="-1" aria-label="Меньше">−</button><output id="pipes">1</output><button data-c="pipes" data-d="1" aria-label="Больше">+</button></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="result reveal" id="result">
+        <span class="eyebrow">Ориентировочно</span>
+        <div class="sum" id="sum">—</div>
+        <div class="range" id="range"></div>
+        <ul id="breakdown"></ul>
+        <button class="btn btn-main" data-open="zamer" data-from="calc">Закрепить цену — вызвать замерщика</button>
+        <p class="note">В макете цены примерные — на настоящем сайте подставим ваш прайс. Замер, смета и выезд с образцами — бесплатно.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="before">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">До и после</span><h2 style="margin-top:14px">Было — стало</h2><p class="lead">Реальные объекты из нашей группы ВКонтакте: так было до нас и так стало после монтажа.</p></div>
+    </div>
+    <div class="ba-grid">
+      <div class="reveal">
+        <div class="pair"><figure><img data-img="atticBefore" alt="Мансарда до: черновой потолок из OSB"><figcaption class="lbl l">Было</figcaption></figure><figure><img data-img="atticAfter" alt="Мансарда после: белый натяжной потолок с люстрой"><figcaption class="lbl r">Стало</figcaption></figure></div>
+        <div class="ba-cap"><b>Мансарда в частном доме</b><span>скаты, изломы, люстра</span></div>
+      </div>
+      <div class="reveal">
+        <div class="pair"><figure><img data-img="beamsBefore" alt="До: открытые стропила"><figcaption class="lbl l">Было</figcaption></figure><figure><img data-img="beamsAfter" alt="После: белый потолок с деревянными балками"><figcaption class="lbl r">Стало</figcaption></figure></div>
+        <div class="ba-cap"><b>Потолок с балками</b><span>натяжное полотно + декоративный брус</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="works" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Портфолио</span><h2 style="margin-top:14px">Наши работы</h2></div>
+      <a href="https://vk.ru/august_ms" target="_blank" rel="noopener" class="btn btn-line">Ещё 260+ фото в группе ВК</a>
+    </div>
+    <div class="chips reveal" id="chips">
+      <button class="chip on" data-f="all">Все</button>
+      <button class="chip" data-f="light">Световые линии</button>
+      <button class="chip" data-f="shadow">Теневые</button>
+      <button class="chip" data-f="float">Парящие</button>
+      <button class="chip" data-f="attic">Мансарды</button>
+      <button class="chip" data-f="print">Фотопечать</button>
+      <button class="chip" data-f="glass">Витражи</button>
+    </div>
+    <div class="gallery reveal" id="gallery"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">Почему «Август»</span><h2 style="margin-top:14px">За что нас рекомендуют</h2><p class="lead">Не наши слова — так пишут клиенты в отзывах на Яндекс Картах.</p></div>
+    </div>
+    <div class="why reveal">
+      <div><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8412C" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.6 1 2.5h6c0-.9.2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span><b>Продумываем свет</b><p>На замере подскажем, где пустить линии, какую температуру света выбрать и сколько нужно светильников.</p><span class="q">«помог выбрать правильную цветовую температуру»</span></div>
+      <div><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8412C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M15 16l2 2 4-4"/></svg></span><b>Цена = смета</b><p>Считаем всё на замере и закрепляем в договоре. Никаких «а это ещё доплатить» во время монтажа.</p><span class="q">«цена соответствовала смете, без допов»</span></div>
+      <div><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8412C" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span><b>Беремся за сложное</b><p>Мансарды, балки, витражи, бархат, многоуровневые конструкции — то, от чего отказываются другие.</p><span class="q">«только они в нашем городе справились с такой задачей»</span></div>
+      <div><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8412C" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 7V5M17 7V5"/></svg></span><b>Алюминиевый профиль</b><p>Полотна без запаха, рассеиватели без видимых диодов, алюминиевый профиль вместо пластика.</p><span class="q">«светорассеивающая вставка идеально матовая»</span></div>
+      <div><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8412C" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Быстро и чисто</b><p>Квартиру монтируем за день, ставим закладные под люстры и врезаем светильники, мусор забираем.</p><span class="q">«после себя убрали строительный мусор»</span></div>
+      <div><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8412C" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><b>Свои мастера</b><p>Работают постоянные монтажники, а не случайные бригады. Клиенты помнят их по именам.</p><span class="q">«мастерам Александру и Вадиму, менеджеру Ирине — спасибо!»</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="steps-sec">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">Как мы работаем</span><h2 style="margin-top:14px">От заявки до готового потолка</h2></div></div>
+    <div class="steps reveal">
+      <div><b>Заявка</b><p>Оставляете телефон или звоните — перезваниваем и договариваемся о времени замера.</p></div>
+      <div><b>Бесплатный замер</b><p>Приезжаем с каталогом полотен и образцами света, предлагаем варианты.</p></div>
+      <div><b>Смета и договор</b><p>Фиксируем цену и дату монтажа. Оплата — наличными, картой или в рассрочку.</p></div>
+      <div><b>Монтаж</b><p>Квартиру — за один день. Закрываем мебель, после работы убираем мусор.</p></div>
+      <div><b>Приёмка</b><p>Проверяете работу и подписываете акт — многие оставляют отзыв прямо в нём.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">Отзывы</span><h2 style="margin-top:14px">Что говорят клиенты</h2></div></div>
+    <div class="rev-top">
+      <div class="rating reveal">
+        <div class="big">4,4</div>
+        <div class="stars">★★★★<span style="opacity:.3">★</span></div>
+        <p>17 оценок на Яндекс Картах. С некоторыми клиентами работаем с 2005 года.</p>
+        <a class="btn btn-line" style="width:100%" href="https://yandex.ru/maps/org/avgust/1257923108/reviews/" target="_blank" rel="noopener">Все отзывы на Картах</a>
+      </div>
+      <div class="revs reveal">
+        <div class="rev"><div class="who"><span class="av">Е</span><div><b>Елена</b><span>Яндекс Карты · 2023</span></div></div><span class="s">★★★★★</span><p>Первый раз обратились в «Август» в 2005 году. С тех пор у нас был ремонт ещё в семи квартирах и двух домах — бархатный потолок, вставные витражи, балки. Всё на 5+!</p></div>
+        <div class="rev"><div class="who"><span class="av">К</span><div><b>Отдел К.</b><span>Яндекс Карты · 2026</span></div></div><span class="s">★★★★★</span><p>Потолок со световыми линиями: мастер помог выбрать расположение и температуру света, профиль алюминиевый, полотно без запаха. Цена соответствовала смете, без допов.</p></div>
+        <div class="rev"><div class="who"><span class="av">М</span><div><b>Максим Мамаев</b><span>Яндекс Карты · 2023</span></div></div><span class="s">★★★★★</span><p>Заказывал потолки в дом. Все — от шефа до монтажников — очень щепетильные. Эта фирма для тех, кто хочет идеальный результат.</p></div>
+        <div class="rev"><div class="who"><span class="av">А</span><div><b>Андрей Белко</b><span>Яндекс Карты · 2024</span></div></div><span class="s">★★★★★</span><p>Качественно и в срок смонтировали потолки, рассчитали освещённость торгового зала и помогли выбрать светильники.</p></div>
+      </div>
+    </div>
+    <div class="acts reveal">
+      <div><b style="font-size:18px">Отзывы в актах приёмки</b><p>Клиенты пишут благодарности прямо в документах при сдаче работы. Нажмите, чтобы рассмотреть.</p></div>
+      <div class="row"><button data-zoom="act1"><img data-img="act1" alt="Акт приёмки с отзывом клиента"></button><button data-zoom="act2"><img data-img="act2" alt="Акт приёмки с отзывом клиента"></button><button data-zoom="act3"><img data-img="act3" alt="Акт приёмки с отзывом клиента"></button></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">Вопросы</span><h2 style="margin-top:14px">Частые вопросы</h2></div></div>
+    <div class="faq reveal">
+      <details><summary>Сколько времени занимает монтаж?</summary><p>Стандартную квартиру — один день. Сложные проекты со световыми линиями и мансарды — от 1 до 3 дней. Сроки называем на замере.</p></details>
+      <details><summary>Будет ли запах от полотна?</summary><p>Используем сертифицированные полотна премиум-класса — без запаха. Можно заносить мебель и жить в квартире в тот же день.</p></details>
+      <details><summary>Сколько ждать монтаж?</summary><p>В сезон бывает очередь до двух недель — поэтому лучше записаться на замер заранее, ещё на этапе черновой отделки.</p></details>
+      <details><summary>Когда ставить потолок при ремонте?</summary><p>После штукатурки и покраски стен, до поклейки обоев и укладки пола. Закладные под свет лучше обсудить ещё до чистовой отделки — приедем и подскажем.</p></details>
+      <details><summary>Что если затопят соседи?</summary><p>Полотно выдержит воду. Вызовите нас — аккуратно сольём воду, и потолок вернётся в прежнюю форму.</p></details>
+      <details><summary>Как можно оплатить?</summary><p>Наличными, переводом, картой Visa, MasterCard, МИР. Есть рассрочка.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="band reveal">
+      <div><h2>Приедем на замер бесплатно</h2><p>С каталогом полотен и образцами света. Посчитаем точную цену прямо у вас — без обязательств.</p></div>
+      <form class="form" data-form="band"><input type="text" name="name" placeholder="Ваше имя" autocomplete="name"><input type="tel" name="phone" placeholder="+7 ___ ___-__-__" autocomplete="tel" required><button class="btn" type="submit">Записаться на замер</button><small>Перезвоним и согласуем удобное время</small></form>
+    </div>
+  </div>
+</section>
+
+<section id="contacts" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">Контакты</span><h2 style="margin-top:14px">Приходите в студию</h2><p class="lead">Покажем полотна, профили и световые линии вживую.</p></div></div>
+    <div class="contacts reveal">
+      <div class="c-card">
+        <dl>
+          <div><dt>Адрес</dt><dd>Магнитогорск, ул. Октябрьская, 7<br><span style="font-weight:500;color:var(--muted);font-size:15px">подъезд 1, вход со двора · рядом с пл. Носова</span></dd></div>
+          <div><dt>Телефоны</dt><dd><a href="tel:+79512400444">+7 951 240-04-44</a><br><a href="tel:+73519206839">+7 3519 20-68-39</a></dd></div>
+          <div><dt>Режим работы</dt><dd>ежедневно, 9:00–20:00</dd></div>
+          <div><dt>Почта</dt><dd><a href="mailto:ms-august@list.ru">ms-august@list.ru</a></dd></div>
+        </dl>
+        <div class="msg">
+          <a href="https://vk.me/august_ms" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0077FF"><path d="M12.8 17.3c-5.5 0-8.6-3.8-8.8-10h2.8c.1 4.6 2.1 6.5 3.7 6.9V7.3h2.6v3.9c1.6-.2 3.3-2 3.8-3.9h2.6c-.4 2.4-2.2 4.2-3.4 4.9 1.2.6 3.2 2.1 4 5.1h-2.9c-.6-1.9-2.1-3.4-4.1-3.6v3.6h-.3z"/></svg>Написать во ВКонтакте</a>
+          <a href="https://yandex.ru/maps/org/avgust/1257923108/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8412C" stroke-width="2"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Маршрут</a>
+        </div>
+      </div>
+      <div class="map"><iframe src="https://yandex.ru/map-widget/v1/?ll=58.999613%2C53.419981&z=16&pt=58.999613%2C53.419981%2Cpm2rdm" title="Студия «Август» на карте" loading="lazy" allowfullscreen></iframe></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div><b style="color:#fff;font-family:var(--fh);letter-spacing:.04em">АВГУСТ</b> · мастер-студия натяжных потолков, Магнитогорск</div>
+    <div><a href="https://vk.ru/august_ms" target="_blank" rel="noopener">ВКонтакте</a> · <a href="tel:+79512400444">+7 951 240-04-44</a></div>
+    <div style="width:100%;font-size:12.5px;opacity:.75">Макет сайта. Цены в калькуляторе примерные и не являются публичной офертой.</div>
+  </div>
+</footer>
+
+<div class="mbar"><a href="tel:+79512400444"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Позвонить</a><button data-open="zamer">Бесплатный замер</button></div>
+
+<div class="modal" id="zamer" role="dialog" aria-modal="true" aria-labelledby="zt">
+  <div class="m-box">
+    <button class="m-close" data-close aria-label="Закрыть">×</button>
+    <div id="zForm">
+      <h3 id="zt">Вызвать замерщика</h3>
+      <p class="sub">Бесплатно, с каталогом полотен и образцами света. Перезвоним и согласуем время.</p>
+      <form class="form" data-form="modal">
+        <input type="text" name="name" placeholder="Ваше имя" autocomplete="name">
+        <input type="tel" name="phone" placeholder="+7 ___ ___-__-__" autocomplete="tel" required>
+        <select name="when"><option>Удобное время — любое</option><option>Сегодня</option><option>Завтра</option><option>На выходных</option></select>
+        <textarea name="comment" id="zComment" placeholder="Что хотите: комнаты, площадь, световые линии…"></textarea>
+        <button class="btn btn-main" type="submit">Записаться на замер</button>
+        <span class="hint">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</span>
+      </form>
+    </div>
+    <div id="zOk" class="ok" hidden><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><h3>Заявка принята!</h3><p class="sub" style="margin-top:8px">Это макет — на настоящем сайте заявка сразу придёт вам в Telegram или на почту, и менеджер перезвонит клиенту.</p><button class="btn btn-line" data-close>Хорошо</button></div>
+  </div>
+</div>
+<div class="lightbox" id="lb"><img alt=""><button aria-label="Закрыть">×</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var IMG = {"corridor": "https://sun9-55.vkuserphoto.ru/s/v1/ig2/TwePVB54nC1atVH63U3wOvdzOu1GVsQyLQZ-2Rf5NEk4IBUm5Zyy2wXgvpii7YqNKArf-BZaQt5802ozZxS3RPw7wR7N4g.jpg?quality=95&as=32x57,48x85,72x128,108x192,160x284,240x427,360x640,480x853,540x960,640x1138,720x1280,1080x1920,1280x2276,1440x2560&from=bu&u=BXe_O9hUTf6JssedynbXHmTcYfDTpGsYOaN4DV8ZBPM&cs=1080x0", "shadow1": "https://sun9-53.vkuserphoto.ru/s/v1/ig2/kYHrqd-chE5ZqWS44XxlUw-uoYkruQ0VFs3843ynjkR7iuI0xjCvejr2cZ4Jm9xkYowgkVwloh5A5zYXvB6wfABz5-3iUQ.jpg?quality=95&as=32x57,48x85,72x128,108x192,160x284,240x427,360x640,480x853,540x960,640x1138,720x1280,1080x1920,1280x2276,1440x2560&from=bu&u=UTRYyvkLIhO-cZKiQhZ9Pte14H-z0CgwR8GDuLYNVXM&cs=1080x0", "marble": "https://sun9-56.vkuserphoto.ru/s/v1/ig2/1CU6MAmTU9ZssAN83ETCVKjnRcOqLP0Gw8-redCItqpbSstoWShT-QK7vwkJbyHVcMURhnFH9pVeqKnhnadj7-Uo.jpg?quality=95&as=32x57,48x85,72x128,108x192,160x284,240x427,360x640,480x853,540x960,640x1138,720x1280,1080x1920,1280x2276,1440x2560&from=bu&u=Q7HX0GJ3BD2gEGAl1h3cUhu0CMgIBtfjhepxQmtcgx8&cs=1080x0", "line": "https://sun9-16.vkuserphoto.ru/s/v1/ig2/KGaO7VZIha_TZkq7h8XtEWzDOGNWCqpcHg-2eSTxDZqV_HIwEb9fdv7X2cKIAr7o716BmseefkMJHBd6vj4OhzYypdZavQ.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=fhVMGCsyoXwyC-usTeLdV96L_0Z7H5zLZ-xxSfSb81U&cs=1080x0", "logo": "https://sun9-83.vkuserphoto.ru/s/v1/ig2/Vll1S14MQC_CEvG2sg4kKsG7fekU2-yUCSWZ-h7hYQ63p2T9q0csgBJHpK8VUW0ptE4RBaVEmN4P0CJTHtDsKIb_x8e1CQ.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,904x904&from=bu&u=R59QgZibRXtKQB9sYHqONHJexPcB9mi7mHhRV2rCpPw&cs=1080x0", "kitchen1": "https://sun9-54.vkuserphoto.ru/s/v1/ig2/t-wnyPuAZGWjN5kaOanDpvBMMKPgr88HhBfmGRbR1ZdoM9GLm7PINyE-Vu9QwpMGOAlIWEEWrF2L9u1KUvXo0r4f5-mdTA.jpg?quality=95&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x540,1080x810,1280x960,1440x1080,2560x1920&from=bu&u=kYhzC7dKoATuWi0kQ6uQnSoETN0Q8Gu1veUIBd6SngM&cs=1080x0", "float": "https://sun9-8.vkuserphoto.ru/s/v1/ig2/DPcaTvh4YuXoDsq1QkKozupVRs9cdscJr36OBmO6sQpgNFCOznRQEjw6XAh4jFO8cqwhHOIFxvrGBAG-9y-yDt753u0KUQ.jpg?quality=95&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x540,1080x810,1280x960,1440x1080,2560x1920&from=bu&u=VHOPdVKE-BllpSQDWqBNOGJtPbBHnsq7Iiq4cYP_DME&cs=1080x0", "kitchen2": "https://sun9-68.vkuserphoto.ru/s/v1/ig2/pC6HyXilqGiXvgcaVEWMuZ0pHSTimULFkm9oJoou3C2_MUiQWy0pfAEL-ps0JyCREuOxPiu40HZoR6zrtgQlDSOL.jpg?quality=95&as=32x24,48x36,72x54,108x81,160x120,240x180,360x270,480x360,540x405,640x480,720x540,1080x810,1280x960,1440x1080,2560x1920&from=bu&u=VbNNELMlJocOAW8tnmsPXIq6UM0UU4QiNateyjhYOyE&cs=1080x0", "atticBefore": "https://sun9-82.vkuserphoto.ru/s/v1/ig2/DxLXf1jBuy53H7AadZ-tIl90NnyWWfOwUBc7l8HqiXR4IcgfLKs-LfMfJpI39ZXfxCUMU-oHcR9ySbiKgcwadpbN.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=qH02yJYCDhPSHWpMCrzF0EUVMotAtETbnNteCSdvLO0&cs=1080x0", "atticAfter1": "https://sun9-48.vkuserphoto.ru/s/v1/ig2/xxXqbgm0OLM9vgq7jbU089abOjiqfq3KuRIknEALC0gEJgRWryDci0j8sjwLduxQ7dAgKc3wZoeNNsMr50kQLbdv.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=c5wPvS8QndsEyqsNaajwqV3XRRxGbp2OL6fBnnnRn-0&cs=1080x0", "atticAfter": "https://sun9-72.vkuserphoto.ru/s/v1/ig2/5TiKZGd8teYNRp4uTGqqDZxjycD0MsvEQBpLmguMUx8aucmZYLtA26d2b_TYtnhD0ZamUA1UDbG7yik-0U8SOJ1H_iZiIQ.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=tq5sk61NlRCigyZh2QwG85yVKYpamBOl02qIakjt7-Y&cs=1080x0", "beamsBefore": "https://sun9-65.vkuserphoto.ru/s/v1/ig2/b2_arWpVQ8sxBM91Hm2EbH3GCFUS16iz3YNcqUAysUiUSZX7re4CfILPI1x8dJPsiTWoO42aq7XPyOiHFSvqPfe_.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=vBLrVSnTnH9m3XOMZ2kUuRYlZWkuD4xMyp7yxmYFxEc&cs=1080x0", "beams1": "https://sun9-48.vkuserphoto.ru/s/v1/ig2/VlKrZT3jWqEZIcRXZVvYLhgDEWpr4KqCvumHRUObzI3KLcJmoKQ61HJ6bOAhS7eNIbMrROft9qthLd6iAKoqCIEM.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=4dlc1ccYKQrMrDzTnuja7591xj9qUuk-1tZpqyKwED8&cs=1080x0", "beamsAfter": "https://sun9-69.vkuserphoto.ru/s/v1/ig2/Rfv2drrdwaU_yxn4CbkpYOCzLOubt2qYER_0HBzHIJYG7r6MndB5gQByIQX-QD7u4YK7apl1uz1nuvc4QlxtiH3FE2gc7g.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=36yF2Svbbd63MxC3Y4tyT8ejO48_E82sylLlw746Rl8&cs=1080x0", "beams3": "https://sun9-82.vkuserphoto.ru/s/v1/ig2/oFx6jguCjldNHZHUS18GlkzhSf8MIUBb7sC58NY6DN8g69yBgVWZF7DX8imWb6Im0BCPfnKqo3TNlY4ChGiO6_qDk_Codw.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=czGkCRPsokxQXNOrTT4xUOSWKTdz3rvyFXgMd7MEHkU&cs=1080x0", "stars": "https://sun9-71.vkuserphoto.ru/s/v1/ig1/o2IJaFrlfXa-YftFasiYNk1fsEGn8MYrqNZEOssx4e4cGFXLRTrToABafgXkHNtBEmX3ZvNM.jpg?quality=96&as=32x21,48x32,72x48,108x72,160x107,240x160,360x241,480x321,540x361,640x428,720x481,1080x722,1280x855,1440x962,2560x1711&from=bu&u=7ezt_g68-K-OPjNqnZ3IPb7-0MTCh9KFEE-Yxy1mTwg&cs=1080x0", "glass1": "https://sun9-4.vkuserphoto.ru/s/v1/ig1/ugPOp2uyOVKWysGzDq78m812AjZjwG_DBAX6fzYcUDYJoAvLnPtIQJd2TvKIPRWglv66K-9xoZsbIg.jpg?quality=96&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1620x2160&from=bu&u=oLmDAsptDwth_GKPYqi4pETXdyYYQSEBAZkN7h72FqU&cs=1080x0", "glass2": "https://sun9-46.vkuserphoto.ru/s/v1/ig1/hDxxCNAIPY6yQZuY8yCINtdvN-Azs6Bt9FmrgBGNog9PiDRpgw_QKR7AncdccdgdecilOu4v.jpg?quality=96&as=32x43,48x64,72x96,108x144,160x213,240x320,360x480,480x640,540x720,640x853,720x960,1080x1440,1280x1707,1440x1920,1620x2160&from=bu&u=O4Ss-c1kCVR0vcUFFVS6Y61mD2WUwgHUee4pepEmmZA&cs=1080x0", "glass3": "https://sun9-51.vkuserphoto.ru/s/v1/ig1/SAqn6P7Pi6E27gAZMv4hPnz0nYgtlpXEWwfMRRSSZk_LPmwOcM9k65xDzn2GW_z-l4h0miTAeSybbw.jpg?quality=96&as=32x48,48x71,72x107,108x161,160x238,240x357,360x536,480x714,540x804,640x953,688x1024&from=bu&u=XXjvdrOTP0406euLKQrWqjMyXLyznvsxawuXOFwuuC4&cs=1080x0", "act1": "https://sun9-48.vkuserphoto.ru/s/v1/ig1/cxbijKpFDuW-5xnGP9AVrbE1Yx9oNNvocpzg7eQPqqMb4gk9oepd6XkEFRfPwz8-28LIzQ.jpg?quality=96&as=32x23,48x34,72x51,108x76,160x113,240x170,360x255,480x339,540x382,640x452,720x509,1080x764,1280x905&from=bu&u=cYPq7HiL30z-tFRRHw08kRPcjPWW7mSPV9G0Mjh6I08&cs=1080x0", "act2": "https://sun9-81.vkuserphoto.ru/s/v1/ig1/50W4uPYmy1Afw2TbWWmoGpJnYKOFcmpVOt98xqxvMKz-aOUsVcGv-Ierl-Yr-9kG4ssBdQ.jpg?quality=96&as=32x23,48x34,72x51,108x76,160x113,240x170,360x255,480x339,540x382,640x452,720x509,1080x764,1280x905&from=bu&u=sSpWFTsGBK5xVI7sWsjobyQajoR7PvLQDDcubSpUc5M&cs=1080x0", "act3": "https://sun9-72.vkuserphoto.ru/s/v1/ig1/8QcRTQO8Wsd6CMI6eHA99fLNkL_jLuz3gPdGrDNxDbZ1nyI1IYD_8PDB8cyR_fFpwCUALbCPtfs.jpg?quality=96&as=32x23,48x34,72x51,108x76,160x113,240x170,360x255,480x339,540x382,640x452,720x509,1080x764,1280x905&from=bu&u=twXbRRyimkuakts2sSkMUkqn-jLE9e06TpTg7LvGDio&cs=1080x0", "pool": "https://sun9-45.vkuserphoto.ru/s/v1/ig2/QpOYa9__bxMoD16c08pbo_6ob_EMvfVLpEcV81KBQctksthQKWiUrJPmbKq-YwFxzgLcPO03Zp442m1LsH3b1e4P.jpg?quality=96&as=32x21,48x32,72x48,108x72,160x106,240x160,360x239,480x319,540x359,640x425,720x479,1080x718,1280x851&from=bu&u=Ys36VU12Vrext2f-o8MJLBstqZWyOjPNc_KyS4A9-to&cs=1080x0"};
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function setImg(img) {
+    var k = img.getAttribute('data-img'); if (!IMG[k]) return;
+    img.onerror = function () { img.classList.add('broken'); };
+    img.referrerPolicy = 'no-referrer';
+    if (!img.hasAttribute('loading') && !img.closest('.hero')) img.loading = 'lazy';
+    img.src = IMG[k];
+  }
+
+  // gallery
+  var G = [
+    ['corridor', 'light', 'Световые линии, коридор'], ['kitchen2', 'light', 'Кухня со световыми линиями'], ['marble', 'shadow', 'Теневой потолок, мрамор'],
+    ['float', 'float', 'Парящий потолок'], ['beams1', 'attic', 'Балки в мансарде'], ['stars', 'print', 'Звёздное небо'],
+    ['shadow1', 'shadow', 'Теневой профиль'], ['glass2', 'glass', 'Витражный потолок'], ['kitchen1', 'float', 'Подсветка по периметру'],
+    ['atticAfter1', 'attic', 'Мансарда, скаты'], ['line', 'light', 'Световая линия у окна'], ['glass3', 'glass', 'Круглый витраж'],
+    ['beams3', 'attic', 'Декоративные балки'], ['pool', 'print', 'Фотопечать в бассейне'], ['glass1', 'glass', 'Витраж с подсветкой']
+  ];
+  $('#gallery').innerHTML = G.map(function (g) { return '<button class="gi" data-cat="' + g[1] + '" data-zoom="' + g[0] + '"><img data-img="' + g[0] + '" alt="' + g[2] + '"><span>' + g[2] + '</span></button>'; }).join('');
+  $$('img[data-img]').forEach(setImg);
+
+  function filter(f) {
+    $$('#chips .chip').forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-f') === f); });
+    $$('#gallery .gi').forEach(function (g) { g.classList.toggle('hide', f !== 'all' && g.getAttribute('data-cat') !== f); });
+  }
+  $$('#chips .chip').forEach(function (c) { c.addEventListener('click', function () { filter(c.getAttribute('data-f')); }); });
+  $$('.type[data-filter]').forEach(function (t) { t.addEventListener('click', function () { filter(t.getAttribute('data-filter')); $('#works').scrollIntoView({ behavior: 'smooth' }); }); });
+
+  // lightbox
+  var lb = $('#lb');
+  document.addEventListener('click', function (e) {
+    var z = e.target.closest('[data-zoom]'), k;
+    if (z) k = z.getAttribute('data-zoom'); else { var f = e.target.closest('.pair figure'); if (!f) return; k = $('img', f).getAttribute('data-img'); }
+    $('img', lb).src = IMG[k]; lb.classList.add('open');
+  });
+  lb.addEventListener('click', function () { lb.classList.remove('open'); });
+
+  // before/after
+  $$('.ba').forEach(function (b) {
+    var r = $('input', b);
+    r.addEventListener('input', function () { b.style.setProperty('--x', r.value + '%'); });
+  });
+
+  // calculator (demo prices)
+  var P = {
+    canvas: { matte: 450, gloss: 600, clipso: 1500, print: 1700, dark: 700, trans: 900 },
+    profile: { std: 0, noslit: 450, shadow: 750, float: 1900 },
+    names: { matte: 'Матовое / сатин', gloss: 'Глянец / цвет', clipso: 'Тканевое Clipso', print: 'Фотопечать', dark: 'Тёмное', trans: 'Полупрозрачное', std: 'классика', noslit: 'бесщелевой', shadow: 'теневой', float: 'парящий' },
+    line: 2900, spot: 450, lustre: 600, pipe: 350
+  };
+  var st = { area: 18, canvas: 'matte', profile: 'std', lines: 0, spots: 4, lustre: 1, pipes: 1 };
+  function rub(n) { return Math.round(n).toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₽'; }
+  function paint(r) { r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); }
+  function calc() {
+    var per = Math.round(4 * Math.sqrt(st.area) * 1.05);
+    var rows = [
+      ['Полотно «' + P.names[st.canvas] + '», ' + st.area + ' м²', st.area * P.canvas[st.canvas]],
+    ];
+    if (P.profile[st.profile]) rows.push(['Профиль: ' + P.names[st.profile] + ', ~' + per + ' м', per * P.profile[st.profile]]);
+    if (st.lines) rows.push(['Световые линии, ' + st.lines + ' м', st.lines * P.line]);
+    if (st.spots) rows.push(['Точечные светильники, ' + st.spots + ' шт', st.spots * P.spot]);
+    if (st.lustre) rows.push(['Закладные под люстры, ' + st.lustre + ' шт', st.lustre * P.lustre]);
+    if (st.pipes) rows.push(['Обходы труб, ' + st.pipes + ' шт', st.pipes * P.pipe]);
+    var total = rows.reduce(function (s, r) { return s + r[1]; }, 0);
+    $('#sum').textContent = rub(total);
+    $('#range').textContent = 'обычно от ' + rub(total * 0.9) + ' до ' + rub(total * 1.12) + ' — зависит от углов и материалов';
+    $('#breakdown').innerHTML = rows.map(function (r) { return '<li><span>' + r[0] + '</span><span>' + rub(r[1]) + '</span></li>'; }).join('') + '<li><span>Замер, смета, выезд с образцами</span><span style="color:#2E8B57">0 ₽</span></li>';
+    window.__calcSummary = rows.map(function (r) { return r[0]; }).join('; ') + '. Итого ≈ ' + rub(total);
+  }
+  var area = $('#area'), lines = $('#lines');
+  area.addEventListener('input', function () { st.area = +area.value; $('#areaOut').textContent = st.area; paint(area); calc(); });
+  lines.addEventListener('input', function () { st.lines = +lines.value; $('#linesOut').textContent = st.lines; paint(lines); calc(); });
+  [['#canvas', 'canvas'], ['#profile', 'profile']].forEach(function (g) {
+    $$(g[0] + ' .opt').forEach(function (o) { o.addEventListener('click', function () { $$(g[0] + ' .opt').forEach(function (x) { x.classList.toggle('on', x === o); }); st[g[1]] = o.getAttribute('data-v'); calc(); }); });
+  });
+  $$('.cnt button').forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-c'); st[k] = Math.max(0, Math.min(40, st[k] + +b.getAttribute('data-d'))); $('#' + k).textContent = st[k]; calc(); }); });
+  paint(area); paint(lines); calc();
+
+  // modal
+  var modal = $('#zamer');
+  function openZ(fromCalc) {
+    $('#zForm').hidden = false; $('#zOk').hidden = true;
+    $('#zComment').value = fromCalc && window.__calcSummary ? 'Из калькулятора: ' + window.__calcSummary : '';
+    modal.classList.add('open'); $('#mnav').classList.remove('open');
+    setTimeout(function () { $('input[name=phone]', modal).focus(); }, 50);
+  }
+  $$('[data-open="zamer"]').forEach(function (b) { b.addEventListener('click', function () { openZ(b.getAttribute('data-from') === 'calc'); }); });
+  modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('[data-close]')) modal.classList.remove('open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { modal.classList.remove('open'); lb.classList.remove('open'); } });
+
+  function toast(t) { var el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('show'); }, 3200); }
+  $$('form[data-form]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ph = $('input[name=phone]', f);
+      if ((ph.value.replace(/\D/g, '')).length < 10) { ph.focus(); toast('Укажите телефон, чтобы мы могли перезвонить'); return; }
+      if (f.getAttribute('data-form') === 'modal') { $('#zForm').hidden = true; $('#zOk').hidden = false; }
+      else toast('Заявка принята! (это макет — на сайте она придёт вам в Telegram)');
+      f.reset();
+    });
+  });
+  // phone mask
+  $$('input[type=tel]').forEach(function (i) {
+    i.addEventListener('input', function () {
+      var d = i.value.replace(/\D/g, ''); if (d[0] === '8') d = '7' + d.slice(1); if (d[0] !== '7') d = '7' + d; d = d.slice(0, 11);
+      var o = '+7'; if (d.length > 1) o += ' ' + d.slice(1, 4); if (d.length > 4) o += ' ' + d.slice(4, 7); if (d.length > 7) o += '-' + d.slice(7, 9); if (d.length > 9) o += '-' + d.slice(9, 11);
+      i.value = o;
+    });
+  });
+
+  // mobile menu
+  $('#burger').addEventListener('click', function () { $('#mnav').classList.toggle('open'); });
+  $$('#mnav a').forEach(function (a) { a.addEventListener('click', function () { $('#mnav').classList.remove('open'); }); });
+
+  // reveal
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .08 });
+    $$('.reveal').forEach(function (r) { io.observe(r); });
+  } else $$('.reveal').forEach(function (r) { r.classList.add('in'); });
+})();
+</script>
+</body>
+</html>
